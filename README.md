@@ -96,6 +96,22 @@ cd cu_project_hub
 python3 --version      # 3.11+ required
 ```
 
+### Automatic setup (recommended)
+
+Everything below (virtualenv, `.env`, PostgreSQL role/database, `database.sql`,
+Alembic) is automated by a single idempotent script:
+
+```bash
+chmod +x scripts/*.sh
+./scripts/setup.sh          # full setup, safe to re-run
+./scripts/run_dev.sh        # start the API on http://127.0.0.1:8000
+```
+
+Use `./scripts/setup.sh --tests` to also run the test-suite, `--step <name>` for a
+single step, or see [`scripts/README.md`](scripts/README.md) for options, superuser
+configuration and troubleshooting. The manual steps are documented below for
+reference.
+
 ## Virtual environment setup
 
 ```bash
